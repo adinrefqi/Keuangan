@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeuanganKu - Kelola Keuanganmu</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <span>KeuanganKu</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><a href="#"><i class="fa-solid fa-chart-pie"></i>
+                        Dashboard</a></li>
+                <li data-target="transactions"><a href="#"><i class="fa-solid fa-list"></i> Transaksi</a></li>
+                <li data-target="budget"><a href="#"><i class="fa-solid fa-bullseye"></i> Anggaran</a></li>
+                <li data-target="settings"><a href="#"><i class="fa-solid fa-gear"></i> Pengaturan</a></li>
+            </ul>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <p>Selamat Datang</p>
+                    <h4 id="userNameDisplay">User</h4>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="date-display" id="currentDate">Senin, 16 Desember 2025</div>
+            </header>
+
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="view active">
+                <div class="summary-cards">
+                    <div class="card balance-card">
+                        <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="card-info">
+                            <h3>Saldo Saat Ini</h3>
+                            <h2 id="totalBalance">Rp 0</h2>
+                        </div>
+                    </div>
+                    <div class="card income-card">
+                        <div class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <div class="card-info">
+                            <h3>Pemasukan</h3>
+                            <h2 id="totalIncome">Rp 0</h2>
+                        </div>
+                    </div>
+                    <div class="card expense-card">
+                        <div class="card-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        <div class="card-info">
+                            <h3>Pengeluaran</h3>
+                            <h2 id="totalExpense">Rp 0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Quick Add Form -->
+                    <div class="glass-panel form-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-plus-circle"></i> Tambah Transaksi</h3>
+                        </div>
+                        <form id="transactionForm">
+                            <div class="form-group">
+                                <label>Jenis Transaksi</label>
+                                <div class="type-selector">
+                                    <input type="radio" name="type" id="type-income" value="income" checked>
+                                    <label for="type-income" class="type-btn income"><i
+                                            class="fa-solid fa-arrow-up"></i> Pemasukan</label>
+
+                                    <input type="radio" name="type" id="type-expense" value="expense">
+                                    <label for="type-expense" class="type-btn expense"><i
+                                            class="fa-solid fa-arrow-down"></i> Pengeluaran</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Keterangan</label>
+                                <input type="text" id="description" placeholder="Contoh: Gaji Bulanan, Makan Siang..."
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="amount">Nominal (Rp)</label>
+                                <input type="number" id="amount" placeholder="0" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="date">Tanggal</label>
+                                <input type="date" id="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Kategori</label>
+                                <select id="category">
+                                    <option value="gaji">💵 Gaji</option>
+                                    <option value="bonus">🎁 Bonus</option>
+                                    <option value="investasi">📈 Investasi</option>
+                                    <option value="makanan">🍔 Makanan</option>
+                                    <option value="transport">🚗 Transportasi</option>
+                                    <option value="belanja">🛍️ Belanja</option>
+                                    <option value="tagihan">🧾 Tagihan</option>
+                                    <option value="hiburan">🎬 Hiburan</option>
+                                    <option value="kesehatan">💊 Kesehatan</option>
+                                    <option value="lainnya">📦 Lainnya</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                Simpan Transaksi <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Recent Transactions (Max 5) -->
+                    <div class="glass-panel list-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Transaksi Terbaru</h3>
+                            <button class="icon-btn" onclick="navigateTo('transactions')" title="Lihat Semua"><i
+                                    class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="transactions-list" id="recentList">
+                            <!-- Items injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: TRANSACTIONS -->
+            <section id="view-transactions" class="view">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-list-check"></i> Riwayat Lengkap</h3>
+                        <div class="filter-group">
+                            <!-- Placeholder for future filters if needed -->
+                        </div>
+                    </div>
+                    <div class="transactions-list full-list" id="fullTransactionList">
+                        <!-- Items injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: BUDGET -->
+            <section id="view-budget" class="view">
+                <div class="budget-container">
+                    <div class="glass-panel add-budget-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-pen-to-square"></i> Atur Anggaran Bulanan</h3>
+                        </div>
+                        <form id="budgetForm">
+                            <div class="form-group">
+                                <label for="budgetCategory">Kategori</label>
+                                <select id="budgetCategory">
+                                    <option value="makanan">🍔 Makanan</option>
+                                    <option value="transport">🚗 Transportasi</option>
+                                    <option value="belanja">🛍️ Belanja</option>
+                                    <option value="tagihan">🧾 Tagihan</option>
+                                    <option value="hiburan">🎬 Hiburan</option>
+                                    <option value="kesehatan">💊 Kesehatan</option>
+                                    <option value="lainnya">📦 Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetLimit">Batas Anggaran (Rp)</label>
+                                <input type="number" id="budgetLimit" placeholder="0" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Simpan Anggaran</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-panel budget-list-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-simple"></i> Status Anggaran</h3>
+                        </div>
+                        <div id="budgetList" class="budget-items-container">
+                            <!-- Budget items injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: SETTINGS -->
+            <section id="view-settings" class="view">
+                <div class="settings-container">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-user-gear"></i> Profil Pengguna</h3>
+                        </div>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="settingName">Nama Pengguna</label>
+                                <input type="text" id="settingName" placeholder="Nama Anda">
+                            </div>
+                            <button type="submit" class="submit-btn">Simpan Profil</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-panel mt-2">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-triangle-exclamation"></i> Zona Bahaya</h3>
+                        </div>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem;">Menghapus data akan menghilangkan
+                            semua riwayat transaksi dan anggaran secara permanen.</p>
+                        <button id="clearData" class="submit-btn danger-btn">
+                            <i class="fa-solid fa-trash"></i> Reset Semua Data
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker Error:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
